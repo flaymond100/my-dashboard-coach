@@ -30,10 +30,15 @@ no cron job or bookkeeping step to keep in sync.
 ## 2. Run the schema
 
 Open **SQL Editor** in the Supabase dashboard, paste the contents of
-[`schema.sql`](schema.sql), and run it. This creates the `clients` and
-`payments` tables, the `unique (client_id, period)` constraint that stops a
-client being marked paid twice in one month, and the RLS policies that scope
-every row to its owner (`user_id = auth.uid()`).
+[`schema.sql`](schema.sql), and run it. This creates the `clients`,
+`payments`, and `extra_income` tables, the `unique (client_id, period)`
+constraint that stops a client being marked paid twice in one month, and the
+RLS policies that scope every row to its owner (`user_id = auth.uid()`).
+
+If you already ran an earlier version of this schema, re-running the whole
+file will error on `policy ... already exists` for the tables you have. Just
+run the new part instead — the `extra_income` table, its index, and its RLS
+policy — copied from the bottom of `schema.sql`.
 
 ## 3. Configure the app
 
@@ -89,10 +94,11 @@ npm run build   # outputs to dist/
 ```
 schema.sql                    tables, constraint, RLS policies
 src/lib/supabase.ts           Supabase client (reads VITE_SUPABASE_* env vars)
-src/lib/period.ts             YYYY-MM month helpers (current/shift/format)
-src/types.ts                  Client / Payment types, tier price table
+src/lib/period.ts             YYYY-MM month helpers (current/shift/format/trailing range)
+src/types.ts                  Client / Payment / ExtraIncome types, tier price table
 src/components/Login.tsx      magic-link sign-in screen
-src/components/Dashboard.tsx  month selector, paid/unpaid rows, summary line
+src/components/Dashboard.tsx  month selector, paid/unpaid rows, summary line, extra income
+src/components/IncomeChart.tsx  trailing 6-month income bar chart (SVG, no chart library)
 src/components/ClientsAdmin.tsx  add / edit / pause / archive clients
 ```
 

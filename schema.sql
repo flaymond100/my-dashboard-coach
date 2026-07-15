@@ -45,10 +45,27 @@ create table if not exists payments (
 create index if not exists payments_period_idx on payments (period);
 
 -- ---------------------------------------------------------------------------
+-- extra_income — one-off income for a month that isn't a client's recurring
+-- fee (e.g. a private lesson). Counts toward the dashboard's "collected"
+-- total but has no client_id and doesn't affect the paid/unpaid count.
+-- ---------------------------------------------------------------------------
+create table if not exists extra_income (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  period      text not null check (period ~ '^\d{4}-\d{2}$'),
+  amount      numeric not null check (amount >= 0),
+  note        text,
+  received_on date not null default current_date
+);
+
+create index if not exists extra_income_period_idx on extra_income (period);
+
+-- ---------------------------------------------------------------------------
 -- Row Level Security — single-user app, every row is scoped to its owner.
 -- ---------------------------------------------------------------------------
 alter table clients enable row level security;
 alter table payments enable row level security;
+alter table extra_income enable row level security;
 
 create policy "clients_owner_only" on clients
   for all
@@ -56,6 +73,11 @@ create policy "clients_owner_only" on clients
   with check (user_id = auth.uid());
 
 create policy "payments_owner_only" on payments
+  for all
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid());
+
+create policy "extra_income_owner_only" on extra_income
   for all
   using (user_id = auth.uid())
   with check (user_id = auth.uid());

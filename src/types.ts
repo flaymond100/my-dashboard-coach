@@ -24,6 +24,15 @@ export interface Payment {
   note: string | null
 }
 
+export interface ExtraIncome {
+  id: string
+  user_id: string
+  period: string
+  amount: number
+  note: string | null
+  received_on: string
+}
+
 export const TIER_PRICES: Record<ClientTier, number> = {
   basic: 100,
   coreDiscount: 120,

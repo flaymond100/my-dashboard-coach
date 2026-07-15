@@ -46,7 +46,7 @@
 
 /* App shell */
 .app-shell {
-  max-width: 900px;
+  width: 80%;
   margin: 0 auto;
   padding: 0 20px 48px;
 }
@@ -206,6 +206,111 @@ select {
 .badge-unpaid {
   background: var(--unpaid-bg);
   color: var(--unpaid-text);
+}
+
+/* Extra income */
+.extra-income {
+  margin-top: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.extra-income h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.extra-income-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extra-income-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.extra-income-amount {
+  font-weight: 600;
+  color: var(--text-h);
+  min-width: 70px;
+}
+
+.extra-income-note {
+  flex: 1;
+}
+
+.text-button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 2px 4px;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.extra-income-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.extra-income-form input[type='number'] {
+  width: 120px;
+}
+
+.extra-income-form input[type='text'] {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Income chart */
+.income-chart {
+  margin-top: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.income-chart h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+
+.income-chart-svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.income-bar {
+  fill: var(--accent);
+  transition: opacity 0.15s ease;
+}
+
+.income-bar-group.is-hovered .income-bar {
+  opacity: 0.75;
+}
+
+.income-bar-value,
+.income-bar-label {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.chart-baseline {
+  stroke: var(--border);
+  stroke-width: 1;
 }
 
 /* Clients admin */
