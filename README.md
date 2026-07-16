@@ -89,6 +89,27 @@ platform you use, and add the deployed URL to Supabase's **Redirect URLs**
 npm run build   # outputs to dist/
 ```
 
+### GitHub Pages
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and
+publishes `dist/` on every push to `main`.
+
+1. **Repo → Settings → Pages** — set **Source** to **GitHub Actions**.
+2. **Repo → Settings → Secrets and variables → Actions** — add two repository
+   secrets: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (same values as
+   your local `.env`). The build step needs them at build time since Vite
+   inlines `VITE_*` vars into the bundle.
+3. Push to `main` (or run the workflow manually from the **Actions** tab).
+   The first successful run publishes to
+   `https://<your-github-username>.github.io/my-dashboard-coach/`.
+4. Add that URL to Supabase's **Authentication → URL Configuration → Redirect
+   URLs**, or the magic link will redirect back to a page Supabase refuses to
+   complete sign-in on.
+
+`vite.config.ts` sets `base: '/my-dashboard-coach/'` for the production build
+so assets resolve correctly under that subpath — if you rename the repo,
+update `base` (and the workflow's implied path) to match.
+
 ## Project structure
 
 ```
